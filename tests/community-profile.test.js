@@ -18,3 +18,24 @@ test("README GitHub topluluğu için hediye tonunu anlatır", () => {
   assert.match(readme, /MIT/u);
   assert.match(readme, /Katkı/u);
 });
+
+test("GitHub şablonları ve test workflow'u bulunur", () => {
+  for (const path of [
+    ".github/ISSUE_TEMPLATE/bug_report.md",
+    ".github/ISSUE_TEMPLATE/feature_request.md",
+    ".github/pull_request_template.md",
+    ".github/workflows/test.yml",
+  ]) {
+    assert.equal(existsSync(new URL(`../${path}`, import.meta.url)), true, `${path} eksik`);
+  }
+
+  const bug = read(".github/ISSUE_TEMPLATE/bug_report.md");
+  const feature = read(".github/ISSUE_TEMPLATE/feature_request.md");
+  const workflow = read(".github/workflows/test.yml");
+
+  assert.match(bug, /^name:/m);
+  assert.match(bug, /^about:/m);
+  assert.match(feature, /^name:/m);
+  assert.match(feature, /^about:/m);
+  assert.match(workflow, /npm test/u);
+});
