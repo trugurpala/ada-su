@@ -45,6 +45,7 @@ test("package metadata is ready for a public GitHub repository", () => {
   const pkg = JSON.parse(read("package.json"));
 
   assert.equal(pkg.name, "ada-su");
+  assert.equal(pkg.version, "1.1.0");
   assert.equal(pkg.private, undefined);
   assert.equal(pkg.license, "MIT");
   assert.match(pkg.description, /water reminder/u);
