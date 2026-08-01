@@ -296,11 +296,14 @@ elements.challengeShare.addEventListener("click", async () => {
   elements.shareStatus.textContent = "Kart hazırlanıyor…";
   try {
     const streak = calculateStreak(motivationState.history, new Date(), state.goal);
+    const rival = getClosestRival(state.glasses, state.goal);
     await shareOrDownload({
       glasses: state.glasses,
       goal: state.goal,
       score: getScore(state.glasses, state.goal),
       streak,
+      rivalName: rival?.name,
+      cupsToPass: rival?.cupsToPass,
     });
     motivationState = { ...motivationState, sharedCount: motivationState.sharedCount + 1 };
     persist();

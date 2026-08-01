@@ -11,3 +11,17 @@ test("paylaşım metni ilerleme, puan, seri ve meydan okuma içerir", () => {
   assert.match(text, /2 günlük seri/u);
   assert.match(text, /Beni geçebilir misin\?/u);
 });
+
+test("paylaşım metni yakın hedefi de içerir", () => {
+  const text = buildShareText({
+    glasses: 5,
+    goal: 8,
+    score: 50,
+    streak: 1,
+    rivalName: "Ece",
+    cupsToPass: 2,
+  });
+
+  assert.match(text, /Yakın hedef: Ece/u);
+  assert.match(text, /2 bardak/u);
+});

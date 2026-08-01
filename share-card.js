@@ -1,9 +1,15 @@
-export function buildShareText({ glasses, goal, score, streak }) {
-  return [
+export function buildShareText({ glasses, goal, score, streak, rivalName, cupsToPass }) {
+  const lines = [
     `Seda bugün ${glasses} / ${goal} bardak içti.`,
     `${score} puan · ${streak} günlük seri`,
-    "Beni geçebilir misin?",
-  ].join("\n");
+  ];
+
+  if (rivalName && cupsToPass) {
+    lines.push(`Yakın hedef: ${rivalName}. ${cupsToPass} bardakla geçiliyor.`);
+  }
+
+  lines.push("Beni geçebilir misin?");
+  return lines.join("\n");
 }
 
 function roundedRect(context, x, y, width, height, radius) {
@@ -81,10 +87,14 @@ export function createShareCardBlob(canvas, data) {
   context.textAlign = "center";
   context.fillStyle = "#1C1C1E";
   context.font = "750 46px -apple-system, BlinkMacSystemFont, sans-serif";
-  drawCenteredText(context, "Beni geçebilir misin?", 1190);
+  drawCenteredText(context, data.rivalName ? `Yakın hedef: ${data.rivalName}` : "Beni geçebilir misin?", 1180);
   context.fillStyle = "#6F756D";
   context.font = "600 27px -apple-system, BlinkMacSystemFont, sans-serif";
-  drawCenteredText(context, "Arkadaşına gönder, bugünün yarışını başlat.", 1242);
+  drawCenteredText(
+    context,
+    data.rivalName ? `${data.cupsToPass} bardakla geç, kartı arkadaşına gönder.` : "Arkadaşına gönder, bugünün yarışını başlat.",
+    1242,
+  );
 
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {
