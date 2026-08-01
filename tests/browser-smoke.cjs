@@ -11,12 +11,16 @@ const path = require("node:path");
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
 
-  await page.goto("http://127.0.0.1:4173");
+  await page.goto(process.env.BASE_URL || "http://127.0.0.1:4173");
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.waitForLoadState("networkidle");
 
+  if (await page.title() !== "Seda Su") throw new Error("Sayfa başlığı Seda Su değil");
+  if (!await page.locator("#decree-title").innerText().then((text) => text.includes("Su zamanı"))) throw new Error("Güncel uyarı metni bulunamadı");
+  const sage = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--sage").trim().toLowerCase());
+  if (sage !== "#a8b89a") throw new Error(`Ada Çayı rengi yanlış: ${sage || "tanımsız"}`);
   if (await page.locator("#glass-count").innerText() !== "0") throw new Error("Başlangıç sayacı 0 değil");
   if (!await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)) throw new Error("Yatay taşma var");
 
@@ -29,7 +33,7 @@ const path = require("node:path");
   await page.getByRole("button", { name: "Son bardağı geri al" }).click();
   if (await page.locator("#glass-count").innerText() !== "0") throw new Error("Bardak geri alınmadı");
 
-  await page.locator('input[name="interval"][value="15"]').check();
+  await page.locator('label:has(input[name="interval"][value="15"])').click();
   await page.locator(".switch").click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("su-fermani-state-v1")));
   if (saved.intervalMinutes !== 15 || saved.reminderEnabled !== true) throw new Error("Hatırlatma ayarı saklanmadı");
