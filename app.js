@@ -67,8 +67,8 @@ function render(now = new Date()) {
   elements.count.textContent = String(state.glasses);
   elements.fill.style.height = `${progress}%`;
   elements.progressLabel.textContent = state.glasses >= state.goal
-    ? `Hedef tamamlandı — ${state.glasses} bardak!`
-    : `Bugün ${state.glasses} / ${state.goal} bardak`;
+    ? `Seda, günlük hedef tamam: ${state.glasses} bardak!`
+    : `Seda bugün ${state.glasses} / ${state.goal} bardak içti`;
   elements.undoGlass.disabled = state.glasses === 0;
   elements.dateStamp.textContent = formatDate(now);
   elements.reminderToggle.checked = state.reminderEnabled;
@@ -79,8 +79,8 @@ function render(now = new Date()) {
   }
 
   elements.nextReminder.textContent = state.reminderEnabled && state.nextReminderAt
-    ? `Yeni ferman için ${formatCountdown(state.nextReminderAt - now.getTime())} kaldı.`
-    : "Nöbetçi şu an istirahatte.";
+    ? `Şehrin nöbetçisi ${formatCountdown(state.nextReminderAt - now.getTime())} sonra seslenecek.`
+    : "Şehrin nöbetçisi şu an istirahatte.";
 }
 
 function commit(nextState, message) {
@@ -152,7 +152,7 @@ function playReminderSound() {
 
 function recordGlass(fromDecree = false) {
   const next = resetReminderClock(addGlass(state));
-  commit(next, state.glasses + 1 >= state.goal ? "Günün hükmü tamamlandı!" : "Afiyet olsun, bir bardak kaydedildi.");
+  commit(next, state.glasses + 1 >= state.goal ? "23'lük enerji tamam: Günlük hedef bitti!" : "İstanbul temposuna bir bardaklık mola eklendi.");
   if (fromDecree) closeDecree();
 }
 
@@ -170,7 +170,7 @@ elements.undoGlass.addEventListener("click", () => {
 elements.reminderToggle.addEventListener("change", () => {
   prepareAudio();
   const enabling = !state.reminderEnabled;
-  commit(toggleReminder(state), enabling ? "Saray nöbetçisi göreve başladı." : "Saray nöbetçisi istirahate çekildi.");
+  commit(toggleReminder(state), enabling ? "Şehrin nöbetçisi göreve başladı." : "Şehrin nöbetçisi istirahate çekildi.");
 });
 
 for (const input of elements.intervalInputs) {
