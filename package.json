@@ -1,9 +1,18 @@
 {
-  "name": "su-fermani",
+  "name": "seda-su",
   "version": "1.0.0",
-  "private": true,
+  "description": "A local-first water reminder and friendly challenge web app.",
+  "license": "MIT",
+  "keywords": [
+    "water-reminder",
+    "hydration",
+    "local-first",
+    "mobile-web",
+    "turkish"
+  ],
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "smoke": "node tests/browser-smoke.cjs"
   }
 }

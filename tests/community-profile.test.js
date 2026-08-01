@@ -39,3 +39,27 @@ test("GitHub şablonları ve test workflow'u bulunur", () => {
   assert.match(feature, /^about:/m);
   assert.match(workflow, /npm test/u);
 });
+
+test("package metadata is ready for a public GitHub repository", () => {
+  const pkg = JSON.parse(read("package.json"));
+
+  assert.equal(pkg.name, "seda-su");
+  assert.equal(pkg.private, undefined);
+  assert.equal(pkg.license, "MIT");
+  assert.match(pkg.description, /water reminder/u);
+  assert.deepEqual(pkg.scripts, {
+    test: "node --test",
+    smoke: "node tests/browser-smoke.cjs",
+  });
+  assert.ok(pkg.keywords.includes("water-reminder"));
+  assert.ok(pkg.keywords.includes("local-first"));
+});
+
+test("GitHub release checklist covers maintainer launch steps", () => {
+  const checklist = read("docs/GITHUB_RELEASE_CHECKLIST.md");
+
+  assert.match(checklist, /GitHub/u);
+  assert.match(checklist, /Topics/u);
+  assert.match(checklist, /Vulnerability reporting/u);
+  assert.match(checklist, /Branch protection/u);
+});
