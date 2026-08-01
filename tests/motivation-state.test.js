@@ -5,8 +5,12 @@ import {
   BADGES,
   calculateStreak,
   createMotivationState,
+  getClosestRival,
   getDailyMessage,
+  getDailyInsight,
+  getFriendRace,
   getScore,
+  getWeeklyRhythm,
   recordProgress,
 } from "../motivation-state.js";
 
@@ -84,4 +88,34 @@ test("geçmiş en yeni 31 günle sınırlanır", () => {
 
   assert.equal(Object.keys(state.history).length, 31);
   assert.equal(state.history["2026-01-01"], undefined);
+});
+
+test("arkadaş yarışı Seda'yı ve geçilecek en yakın kişiyi üretir", () => {
+  const race = getFriendRace(5, 8);
+
+  assert.equal(race[0].name, "Ece");
+  assert.equal(race.some((entry) => entry.name === "Seda" && entry.glasses === 5), true);
+  assert.deepEqual(getClosestRival(5, 8), { name: "Ece", glasses: 6, cupsToPass: 2 });
+  assert.equal(getClosestRival(8, 8), null);
+});
+
+test("günlük içgörü İstanbul saatine ve ilerlemeye göre değişir", () => {
+  assert.match(getDailyInsight(0, 8, new Date("2026-08-01T09:00:00+03:00")), /İstanbul sabahı/u);
+  assert.match(getDailyInsight(3, 8, new Date("2026-08-01T15:00:00+03:00")), /öğleden sonra/u);
+  assert.match(getDailyInsight(8, 8, new Date("2026-08-01T21:00:00+03:00")), /tamam/u);
+});
+
+test("haftalık ritim son yedi günü bugünün değeriyle döndürür", () => {
+  const history = { "2026-07-30": 8, "2026-07-31": 4 };
+  const rhythm = getWeeklyRhythm(history, new Date("2026-08-01T12:00:00+03:00"), 8, 6);
+
+  assert.equal(rhythm.length, 7);
+  assert.deepEqual(rhythm.at(-1), {
+    key: "2026-08-01",
+    label: "Bugün",
+    glasses: 6,
+    reached: false,
+    isToday: true,
+  });
+  assert.equal(rhythm.find((day) => day.key === "2026-07-30").reached, true);
 });

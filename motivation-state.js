@@ -59,6 +59,81 @@ export function getDailyMessage(glasses, goal = 8) {
   return "Bugünün hedefi tamam. Harikasın!";
 }
 
+export const FRIEND_RIVALS = Object.freeze([
+  { id: "ece", name: "Ece", cityNote: "Kadıköy", glasses: 6 },
+  { id: "mina", name: "Mina", cityNote: "Beşiktaş", glasses: 4 },
+  { id: "duru", name: "Duru", cityNote: "Moda", glasses: 2 },
+]);
+
+export function getFriendRace(glasses, goal = 8) {
+  const sedaGlasses = Math.max(0, Number.isFinite(glasses) ? glasses : 0);
+  const participants = [
+    {
+      id: "seda",
+      name: "Seda",
+      cityNote: "İstanbul",
+      glasses: sedaGlasses,
+      score: getScore(sedaGlasses, goal),
+      isSeda: true,
+    },
+    ...FRIEND_RIVALS.map((friend) => ({
+      ...friend,
+      score: getScore(friend.glasses, goal),
+      isSeda: false,
+    })),
+  ];
+
+  return participants.sort((left, right) => {
+    if (right.glasses !== left.glasses) return right.glasses - left.glasses;
+    return Number(right.isSeda) - Number(left.isSeda);
+  });
+}
+
+export function getClosestRival(glasses, goal = 8) {
+  if (glasses >= goal) return null;
+  const current = Math.max(0, Number.isFinite(glasses) ? glasses : 0);
+  const rival = FRIEND_RIVALS
+    .filter((friend) => friend.glasses >= current)
+    .sort((left, right) => left.glasses - right.glasses)[0];
+
+  if (!rival) return null;
+  return {
+    name: rival.name,
+    glasses: rival.glasses,
+    cupsToPass: rival.glasses - current + 1,
+  };
+}
+
+export function getDailyInsight(glasses, goal = 8, now = new Date()) {
+  if (glasses >= goal) return "Hedef tamam; akşam İstanbul ritmi sana kaldı.";
+  const hour = now.getHours();
+  if (hour < 12) return "İstanbul sabahı için hafif bir başlangıç: ilk iki bardak ritmi kurar.";
+  if (hour < 18) return "öğleden sonra temposu geldi; çantana ya da masaya bir bardak daha yakışır.";
+  return "Akşam planına geçmeden küçük bir su molası iyi gelir.";
+}
+
+function rhythmLabel(date, isToday) {
+  if (isToday) return "Bugün";
+  return new Intl.DateTimeFormat("tr-TR", { weekday: "short" }).format(date);
+}
+
+export function getWeeklyRhythm(history, now = new Date(), goal = 8, todayGlasses = 0) {
+  const safeHistory = history && !Array.isArray(history) && typeof history === "object" ? history : {};
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = shiftDay(now, index - 6);
+    const key = todayKey(date);
+    const isToday = index === 6;
+    const glasses = isToday ? Math.max(safeHistory[key] ?? 0, todayGlasses) : safeHistory[key] ?? 0;
+    return {
+      key,
+      label: rhythmLabel(date, isToday),
+      glasses,
+      reached: glasses >= goal,
+      isToday,
+    };
+  });
+}
+
 export function calculateStreak(history, now = new Date(), goal = 8) {
   let cursor = new Date(now);
   if ((history[todayKey(cursor)] ?? 0) < goal) cursor = shiftDay(cursor, -1);
