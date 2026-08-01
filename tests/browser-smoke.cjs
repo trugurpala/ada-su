@@ -1,0 +1,45 @@
+const { chromium } = require("playwright");
+const path = require("node:path");
+
+(async () => {
+  const screenshot = path.resolve(__dirname, "..", "su-fermani-mobile.png");
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.BROWSER_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  });
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+
+  await page.goto("http://127.0.0.1:4173");
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+
+  if (await page.locator("#glass-count").innerText() !== "0") throw new Error("Başlangıç sayacı 0 değil");
+  if (!await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)) throw new Error("Yatay taşma var");
+
+  await page.getByRole("button", { name: "Bir bardak içtim" }).click();
+  if (await page.locator("#glass-count").innerText() !== "1") throw new Error("Bardak eklenmedi");
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  if (await page.locator("#glass-count").innerText() !== "1") throw new Error("Sayaç saklanmadı");
+
+  await page.getByRole("button", { name: "Son bardağı geri al" }).click();
+  if (await page.locator("#glass-count").innerText() !== "0") throw new Error("Bardak geri alınmadı");
+
+  await page.locator('input[name="interval"][value="15"]').check();
+  await page.locator(".switch").click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("su-fermani-state-v1")));
+  if (saved.intervalMinutes !== 15 || saved.reminderEnabled !== true) throw new Error("Hatırlatma ayarı saklanmadı");
+  if (saved.nextReminderAt <= await page.evaluate(() => Date.now())) throw new Error("Sıradaki hatırlatma kurulmadı");
+
+  await page.screenshot({ path: screenshot, fullPage: true });
+  if (errors.length) throw new Error(`Sayfa hataları: ${errors.join("; ")}`);
+  await browser.close();
+  console.log(`mobile smoke test passed; screenshot=${screenshot}`);
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

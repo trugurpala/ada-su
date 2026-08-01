@@ -85,3 +85,16 @@ test("yeni günde bardaklar sıfırlanır ve etkin hatırlatma yeniden kurulur",
   assert.equal(state.glasses, 0);
   assert.equal(state.nextReminderAt, nextMorning.getTime() + 30 * 60_000);
 });
+
+test("geçmiş hatırlatma zamanı sekme geri geldiğinde ileri taşınır", () => {
+  const state = {
+    ...createState(undefined, morning),
+    intervalMinutes: 15,
+    reminderEnabled: true,
+    nextReminderAt: morning.getTime() - 1,
+  };
+
+  const normalized = rolloverDay(state, morning);
+
+  assert.equal(normalized.nextReminderAt, morning.getTime() + 15 * 60_000);
+});

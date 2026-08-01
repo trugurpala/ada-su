@@ -164,6 +164,7 @@ h1 {
   position: absolute;
   inset: auto 0 0;
   height: 0%;
+  overflow: hidden;
   background: linear-gradient(180deg, var(--water), #0b7f9d);
   transition: height .8s cubic-bezier(.2, .75, .25, 1);
 }
@@ -171,15 +172,15 @@ h1 {
 .wave {
   position: absolute;
   width: 170%;
-  height: 38px;
+  height: 18px;
   left: -35%;
-  top: -18px;
+  top: -8px;
   border-radius: 48%;
   background: var(--water);
-  animation: drift 5s linear infinite;
+  animation: wave-slide 4s ease-in-out infinite alternate;
 }
 
-.wave-two { top: -12px; background: rgba(141, 231, 223, .45); animation-duration: 7s; animation-direction: reverse; }
+.wave-two { top: -5px; background: rgba(141, 231, 223, .45); animation-duration: 6s; animation-direction: alternate-reverse; }
 
 .seal-ornament {
   position: absolute;
@@ -297,7 +298,7 @@ footer span { color: rgba(214, 174, 88, .55); }
 :focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-@keyframes drift { to { transform: rotate(360deg); } }
+@keyframes wave-slide { to { transform: translateX(16%); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes decree-in { from { opacity: 0; transform: translateY(22px) rotate(-1deg) scale(.95); } }
 

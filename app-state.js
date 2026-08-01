@@ -63,7 +63,15 @@ export function toggleReminder(state, now = new Date()) {
 
 export function rolloverDay(state, now = new Date()) {
   const date = todayKey(now);
-  if (state.date === date) return { ...state };
+  if (state.date === date) {
+    if (state.reminderEnabled && state.nextReminderAt <= now.getTime()) {
+      return {
+        ...state,
+        nextReminderAt: now.getTime() + state.intervalMinutes * 60_000,
+      };
+    }
+    return { ...state };
+  }
 
   return {
     ...state,
