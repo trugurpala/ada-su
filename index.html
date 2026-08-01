@@ -25,6 +25,7 @@
         <div class="progress-copy">
           <h2 id="progress-title">Bugün kendine iyi bak.</h2>
           <p id="progress-label" class="progress-label" aria-live="polite">Bugün 0 / 8 bardak</p>
+          <p id="motivation-message" class="motivation-message">Bugünün ilk bardağı senden.</p>
         </div>
 
         <div class="progress-orb" aria-hidden="true">
@@ -74,6 +75,30 @@
         <p class="next-reminder" id="next-reminder">Hatırlatıcı kapalı.</p>
       </section>
 
+      <section class="social-panel" aria-labelledby="challenge-title">
+        <div class="social-heading">
+          <div>
+            <p class="section-label">Arkadaşlarınla paylaş</p>
+            <h2 id="challenge-title">Bugünün meydan okuması</h2>
+          </div>
+          <span class="score-pill"><strong id="daily-score">0</strong> puan</span>
+        </div>
+
+        <div class="challenge-summary">
+          <div class="streak-icon" aria-hidden="true">🔥</div>
+          <div><strong id="streak-count">0 günlük seri</strong><span>Hedefi tamamladığın günler</span></div>
+        </div>
+
+        <div class="badge-heading"><h3>Rozetler</h3><span>4 hedef</span></div>
+        <div class="badge-list" id="badge-list" aria-label="Kazanılabilir rozetler"></div>
+
+        <button class="share-button" id="challenge-share" type="button">
+          <span aria-hidden="true">↗</span>
+          Arkadaşlarına meydan oku
+        </button>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </section>
+
       <footer>Hatırlatmalar için bu sayfayı açık tut.</footer>
     </main>
 
@@ -89,6 +114,10 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="celebration" id="celebration" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
     <script type="module" src="app.js"></script>
   </body>
 </html>

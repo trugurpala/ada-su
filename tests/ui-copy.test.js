@@ -20,3 +20,10 @@ test("kullanıcıya görünen metinlerde Osmanlı teması kalmaz", () => {
     /ferman|sultan|padişah|saray|nöbetçi|hüküm|hünkâr|mahsus|devlet/iu,
   );
 });
+
+test("sosyal motivasyon yüzeyi açık ve doğrudan metinler kullanır", () => {
+  assert.match(visibleCopy, /Bugünün meydan okuması/u);
+  assert.match(visibleCopy, /Arkadaşlarına meydan oku/u);
+  assert.match(visibleCopy, /Rozetler/u);
+  assert.match(visibleCopy, /günlük seri/u);
+});

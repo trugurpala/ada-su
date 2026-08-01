@@ -6,29 +6,47 @@ import {
   setIntervalMinutes,
   toggleReminder,
 } from "./app-state.js";
+import {
+  BADGES,
+  calculateStreak,
+  createMotivationState,
+  getDailyMessage,
+  getScore,
+  recordProgress,
+} from "./motivation-state.js";
 
 const STORAGE_KEY = "su-fermani-state-v1";
+const MOTIVATION_STORAGE_KEY = "seda-su-motivation-v1";
 const $ = (selector) => document.querySelector(selector);
 const elements = {
   addGlass: $("#add-glass"),
+  badgeList: $("#badge-list"),
+  celebration: $("#celebration"),
+  challengeShare: $("#challenge-share"),
   closeDecree: $("#close-decree"),
   count: $("#glass-count"),
   dateStamp: $("#date-stamp"),
+  dailyScore: $("#daily-score"),
   decree: $("#decree"),
   decreeDrank: $("#decree-drank"),
   fill: $("#progress-fill"),
   intervalInputs: [...document.querySelectorAll('[name="interval"]')],
+  motivationMessage: $("#motivation-message"),
   nextReminder: $("#next-reminder"),
   progressLabel: $("#progress-label"),
   reminderToggle: $("#reminder-toggle"),
+  shareStatus: $("#share-status"),
+  streakCount: $("#streak-count"),
   switchLabel: $(".switch-label"),
   toast: $("#toast"),
   undoGlass: $("#undo-glass"),
 };
 
 let state = createState(loadSavedState());
+let motivationState = createMotivationState(loadMotivationState());
 let reminderTimer = null;
 let toastTimer = null;
+let celebrationTimer = null;
 let audioContext = null;
 
 function loadSavedState() {
@@ -39,9 +57,18 @@ function loadSavedState() {
   }
 }
 
+function loadMotivationState() {
+  try {
+    return JSON.parse(localStorage.getItem(MOTIVATION_STORAGE_KEY));
+  } catch {
+    return undefined;
+  }
+}
+
 function persist() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(MOTIVATION_STORAGE_KEY, JSON.stringify(motivationState));
   } catch {
     // Storage can be unavailable in private browsing; the session still works.
   }
@@ -69,6 +96,17 @@ function render(now = new Date()) {
   elements.progressLabel.textContent = state.glasses >= state.goal
     ? `Günlük hedef tamamlandı: ${state.glasses} bardak!`
     : `Bugün ${state.glasses} / ${state.goal} bardak`;
+  elements.motivationMessage.textContent = getDailyMessage(state.glasses, state.goal);
+  elements.dailyScore.textContent = String(getScore(state.glasses, state.goal));
+  elements.streakCount.textContent = `${calculateStreak(motivationState.history, now, state.goal)} günlük seri`;
+  elements.badgeList.replaceChildren(...BADGES.map((badge) => {
+    const unlocked = motivationState.unlockedBadges.includes(badge.id);
+    const item = document.createElement("div");
+    item.className = `badge${unlocked ? " is-unlocked" : ""}`;
+    item.setAttribute("aria-label", `${badge.name}: ${unlocked ? "kazanıldı" : "kilitli"}. ${badge.description}`);
+    item.innerHTML = `<span class="badge-icon" aria-hidden="true">${unlocked ? badge.icon : "🔒"}</span><strong>${badge.name}</strong><small>${unlocked ? "Kazanıldı" : badge.description}</small>`;
+    return item;
+  }));
   elements.undoGlass.disabled = state.glasses === 0;
   elements.dateStamp.textContent = formatDate(now);
   elements.reminderToggle.checked = state.reminderEnabled;
@@ -83,12 +121,36 @@ function render(now = new Date()) {
     : "Hatırlatıcı kapalı.";
 }
 
+function syncMotivation(celebrate = false) {
+  const result = recordProgress(motivationState, state);
+  motivationState = result.state;
+  if (!celebrate || (!result.newBadges.length && !result.targetReached)) return null;
+
+  triggerCelebration();
+  if (result.newBadges.length) {
+    const names = result.newBadges
+      .map((id) => BADGES.find((badge) => badge.id === id)?.name)
+      .filter(Boolean)
+      .join(", ");
+    return `Yeni rozet: ${names}`;
+  }
+  return "Günlük hedef tamamlandı!";
+}
+
+function triggerCelebration() {
+  window.clearTimeout(celebrationTimer);
+  elements.celebration.classList.remove("is-active");
+  requestAnimationFrame(() => elements.celebration.classList.add("is-active"));
+  celebrationTimer = window.setTimeout(() => elements.celebration.classList.remove("is-active"), 1400);
+}
+
 function commit(nextState, message) {
   state = nextState;
+  const celebrationMessage = syncMotivation(true);
   persist();
   render();
   scheduleReminder();
-  if (message) showToast(message);
+  if (celebrationMessage || message) showToast(celebrationMessage || message);
 }
 
 function resetReminderClock(nextState, now = new Date()) {
@@ -198,6 +260,7 @@ window.setInterval(() => {
   }
 }, 1000);
 
+syncMotivation(false);
 persist();
 render();
 scheduleReminder();
