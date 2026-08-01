@@ -5,10 +5,10 @@ import {
   BADGES,
   calculateStreak,
   createMotivationState,
-  getClosestRival,
+  getNextMilestone,
   getDailyMessage,
   getDailyInsight,
-  getFriendRace,
+  getPersonalMilestones,
   getScore,
   getWeeklyRhythm,
   recordProgress,
@@ -90,13 +90,15 @@ test("geçmiş en yeni 31 günle sınırlanır", () => {
   assert.equal(state.history["2026-01-01"], undefined);
 });
 
-test("arkadaş yarışı Ada'yı ve geçilecek en yakın kişiyi üretir", () => {
-  const race = getFriendRace(5, 8);
+test("kişisel hedef ritmi Ada'nın ilerlemesini ve sıradaki kilometre taşını üretir", () => {
+  const rhythm = getPersonalMilestones(5, 8);
 
-  assert.equal(race[0].name, "Ece");
-  assert.equal(race.some((entry) => entry.name === "Ada" && entry.glasses === 5), true);
-  assert.deepEqual(getClosestRival(5, 8), { name: "Ece", glasses: 6, cupsToPass: 2 });
-  assert.equal(getClosestRival(8, 8), null);
+  assert.equal(rhythm.length, 4);
+  assert.equal(rhythm[0].name, "Ada");
+  assert.equal(rhythm[0].glasses, 5);
+  assert.equal(rhythm.some((entry) => entry.name === "Ece"), false);
+  assert.deepEqual(getNextMilestone(5, 8), { name: "Günlük hedef", targetGlasses: 8, cupsRemaining: 3 });
+  assert.equal(getNextMilestone(8, 8), null);
 });
 
 test("günlük içgörü İstanbul saatine ve ilerlemeye göre değişir", () => {

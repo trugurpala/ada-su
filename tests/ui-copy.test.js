@@ -30,16 +30,17 @@ test("public yüzeylerde eski Seda ve Divan iç jargon izleri kalmaz", () => {
   assert.match(visibleCopy, /Proje ilkeleri/u);
 });
 
-test("sosyal motivasyon yüzeyi açık ve doğrudan metinler kullanır", () => {
-  assert.match(visibleCopy, /Bugünün meydan okuması/u);
-  assert.match(visibleCopy, /Arkadaşlarına meydan oku/u);
+test("motivasyon yüzeyi dürüst ve kişisel metinler kullanır", () => {
+  assert.match(visibleCopy, /Ritmini paylaş/u);
+  assert.match(visibleCopy, /Başarı kartını paylaş/u);
   assert.match(visibleCopy, /Rozetler/u);
   assert.match(visibleCopy, /günlük seri/u);
 });
 
-test("Ada arkadaş yarışı metinlerini gösterir", () => {
+test("Ada kişisel ritim ve hedef metinlerini gösterir", () => {
   assert.match(visibleCopy, /Ada için sakin su hatırlatıcısı/u);
-  assert.match(visibleCopy, /Yakın hedef/u);
-  assert.match(visibleCopy, /Arkadaş ritmi/u);
+  assert.match(visibleCopy, /Sıradaki hedef/u);
+  assert.match(visibleCopy, /Ada'nın ritmi/u);
+  assert.doesNotMatch(visibleCopy, /Arkadaş ritmi|yerel yarış|Ece|Mina|Duru|Arkadaşlarına meydan oku/u);
   assert.match(visibleCopy, /Haftalık ritim/u);
 });

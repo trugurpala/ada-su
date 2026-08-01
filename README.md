@@ -2,7 +2,7 @@
 
 Ada Su, Ada için hazırlanmış küçük, sakin ve mobil öncelikli bir su hatırlatıcısı. GitHub'da topluluğa küçük bir hediye olarak paylaşılmaya hazırlanıyor.
 
-Uygulama sade kalır: bardak sayarsın, hatırlatma aralığı seçersin, günlük ritmini görürsün, arkadaşlarına paylaşılabilir bir meydan okuma kartı gönderirsin. Hesap, takip, reklam, analiz veya sunucu yok.
+Uygulama sade kalır: bardak sayarsın, hatırlatma aralığı seçersin, kişisel ritmini görürsün ve başarı kartını paylaşabilirsin. Hesap, takip, reklam, analiz veya sunucu yok.
 
 ## Deneyin
 
@@ -31,8 +31,8 @@ Bilgisayarın yerel IP adresini kullanarak iPhone'da `http://BILGISAYAR-IP:4173`
 - Yeni günde otomatik sıfırlama
 - Günlük puan, motivasyon mesajları ve dört rozet
 - Tamamlanan hedefler için günlük seri takibi
-- Yerel arkadaş ritmi, yakın hedef ve haftalık ritim özeti
-- iPhone paylaşım menüsü veya PNG indirme ile arkadaş meydan okuması
+- Ada'nın kişisel ritmi, sıradaki hedef ve haftalık ritim özeti
+- iPhone paylaşım menüsü veya PNG indirme ile başarı kartı
 
 ## Proje ilkeleri
 
@@ -45,7 +45,7 @@ Bilgisayarın yerel IP adresini kullanarak iPhone'da `http://BILGISAYAR-IP:4173`
 
 Hatırlatmalar yalnızca sayfa tarayıcıda açıkken çalışır. Uygulama kapalıyken iPhone sistem bildirimi için sonraki aşamada ana ekrana kurulabilen PWA ve çevrim içi bildirim servisi eklenebilir.
 
-Arkadaş meydan okuması paylaşılabilir kart, yerel arkadaş ritmi ve yakın hedef metni üzerinden çalışır. Canlı arkadaş listesi, hesaplar ve otomatik çevrim içi sıralama bu sürümde bulunmaz.
+Başarı kartı Ada'nın ilerlemesini, puanını, serisini ve sıradaki kişisel hedefini gösterir. Uygulama gerçek arkadaş hesabı, canlı liste veya çevrim içi sıralama iddiasında bulunmaz; sosyal bölüm yalnızca dürüst paylaşım için tasarlanmıştır.
 
 ## Katkı
 
