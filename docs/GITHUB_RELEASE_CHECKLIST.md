@@ -1,6 +1,6 @@
 # GitHub Release Checklist
 
-Use this before making Seda Su public on GitHub.
+Use this before making Ada Su public on GitHub.
 
 ## Repository Basics
 

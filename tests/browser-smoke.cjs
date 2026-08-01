@@ -2,7 +2,7 @@ const { chromium } = require("playwright");
 const path = require("node:path");
 
 (async () => {
-  const screenshot = path.resolve(__dirname, "..", "su-fermani-mobile.png");
+  const screenshot = path.resolve(__dirname, "..", "ada-su-mobile.png");
   const browser = await chromium.launch({
     headless: true,
     executablePath: process.env.BROWSER_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
@@ -17,7 +17,7 @@ const path = require("node:path");
   await page.reload();
   await page.waitForLoadState("networkidle");
 
-  if (await page.title() !== "Seda Su") throw new Error("Sayfa başlığı Seda Su değil");
+  if (await page.title() !== "Ada Su") throw new Error("Sayfa başlığı Ada Su değil");
   if (!await page.locator("#decree-title").innerText().then((text) => text.includes("Su zamanı"))) throw new Error("Güncel uyarı metni bulunamadı");
   if (!await page.locator("#daily-insight").innerText().then((text) => text.includes("İstanbul"))) throw new Error("Günlük içgörü görünmedi");
   if (await page.locator("#race-list .race-row").count() < 4) throw new Error("Arkadaş yarışı görünmedi");
@@ -49,7 +49,7 @@ const path = require("node:path");
   });
   await page.getByRole("button", { name: "Arkadaşlarına meydan oku" }).click();
   await page.waitForFunction(() => document.querySelector("#share-status")?.textContent !== "Kart hazırlanıyor…");
-  if (await page.evaluate(() => window.__downloadName) !== "seda-su-meydan-okuma.png") throw new Error("Meydan okuma kartı indirilmedi");
+  if (await page.evaluate(() => window.__downloadName) !== "ada-su-meydan-okuma.png") throw new Error("Meydan okuma kartı indirilmedi");
   if (!await page.locator("#share-status").innerText().then((text) => text.includes("hazır"))) throw new Error("Paylaşım sonucu duyurulmadı");
 
   await page.locator('label:has(input[name="interval"][value="15"])').click();

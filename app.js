@@ -21,7 +21,7 @@ import {
 import { shareOrDownload } from "./share-card.js";
 
 const STORAGE_KEY = "su-fermani-state-v1";
-const MOTIVATION_STORAGE_KEY = "seda-su-motivation-v1";
+const MOTIVATION_STORAGE_KEY = "ada-su-motivation-v1";
 const $ = (selector) => document.querySelector(selector);
 const elements = {
   addGlass: $("#add-glass"),
@@ -101,7 +101,7 @@ function formatCountdown(milliseconds) {
 function renderFriendRace(race) {
   elements.raceList.replaceChildren(...race.map((entry) => {
     const row = document.createElement("div");
-    row.className = `race-row${entry.isSeda ? " is-seda" : ""}`;
+    row.className = `race-row${entry.isAda ? " is-ada" : ""}`;
     row.style.setProperty("--race-progress", `${entry.score}%`);
     row.setAttribute("aria-label", `${entry.name}: ${entry.glasses} bardak, ${entry.score} puan`);
     row.innerHTML = `

@@ -1,6 +1,6 @@
-# Seda Su
+# Ada Su
 
-Seda Su, İstanbul temposunda su içmeyi unutanlar için yapılmış küçük, mobil öncelikli bir web uygulaması. İlk hali Seda için hazırlandı; GitHub'da topluluğa küçük bir hediye olarak paylaşılmaya hazırlanıyor.
+Ada Su, Ada için hazırlanmış küçük, sakin ve mobil öncelikli bir su hatırlatıcısı. GitHub'da topluluğa küçük bir hediye olarak paylaşılmaya hazırlanıyor.
 
 Uygulama sade kalır: bardak sayarsın, hatırlatma aralığı seçersin, günlük ritmini görürsün, arkadaşlarına paylaşılabilir bir meydan okuma kartı gönderirsin. Hesap, takip, reklam, analiz veya sunucu yok.
 
@@ -34,20 +34,12 @@ Bilgisayarın yerel IP adresini kullanarak iPhone'da `http://BILGISAYAR-IP:4173`
 - Yerel arkadaş ritmi, yakın hedef ve haftalık ritim özeti
 - iPhone paylaşım menüsü veya PNG indirme ile arkadaş meydan okuması
 
-## Divan karar günlüğü
+## Proje ilkeleri
 
-Bu sürüm ADOPT / ADAPT / REFERENCE / REJECT kararlarıyla topluluğa hazırlandı:
-
-1. ADOPT: Mevcut Seda Su deneyimi ve testleri korunur.
-2. ADAPT: README yalnızca çalıştırma notu değil, davetkar bir proje kapısı olur.
-3. REFERENCE: GitHub community profile beklentileri referans alınır.
-4. ADOPT: MIT lisansı eklenir.
-5. ADAPT: Katkı rehberi bu küçük vanilla web app'e göre sade tutulur.
-6. ADOPT: Davranış kuralları topluluk beklentisini netleştirir.
-7. ADAPT: Güvenlik politikası gerçekçi bir raporlama yolu verir.
-8. ADOPT: Bug ve özellik şablonları eklenir.
-9. ADAPT: PR şablonu ve test workflow'u GitHub için hazırlanır.
-10. REJECT: Canlı arkadaş sistemi, hesap, backend, telemetri ve deployment bu aşamada yok.
+- Local-first: veriler tarayıcıda kalır.
+- Sade: hesap, reklam, takip ve sunucu yok.
+- Dürüst: hatırlatmalar yalnız sayfa açıkken çalışır.
+- Katkıya açık: küçük, testli ve anlaşılır değişiklikler tercih edilir.
 
 ## Bilinen sınırlar
 

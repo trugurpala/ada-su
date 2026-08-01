@@ -66,26 +66,26 @@ export const FRIEND_RIVALS = Object.freeze([
 ]);
 
 export function getFriendRace(glasses, goal = 8) {
-  const sedaGlasses = Math.max(0, Number.isFinite(glasses) ? glasses : 0);
+  const adaGlasses = Math.max(0, Number.isFinite(glasses) ? glasses : 0);
   const participants = [
     {
-      id: "seda",
-      name: "Seda",
+      id: "ada",
+      name: "Ada",
       cityNote: "İstanbul",
-      glasses: sedaGlasses,
-      score: getScore(sedaGlasses, goal),
-      isSeda: true,
+      glasses: adaGlasses,
+      score: getScore(adaGlasses, goal),
+      isAda: true,
     },
     ...FRIEND_RIVALS.map((friend) => ({
       ...friend,
       score: getScore(friend.glasses, goal),
-      isSeda: false,
+      isAda: false,
     })),
   ];
 
   return participants.sort((left, right) => {
     if (right.glasses !== left.glasses) return right.glasses - left.glasses;
-    return Number(right.isSeda) - Number(left.isSeda);
+    return Number(right.isAda) - Number(left.isAda);
   });
 }
 

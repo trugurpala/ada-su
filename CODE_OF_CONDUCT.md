@@ -2,7 +2,7 @@
 
 ## Our pledge
 
-We want Seda Su to be a welcoming, low-pressure project for people learning, experimenting, and contributing small improvements.
+We want Ada Su to be a welcoming, low-pressure project for people learning, experimenting, and contributing small improvements.
 
 ## Expected behavior
 

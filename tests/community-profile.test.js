@@ -10,11 +10,12 @@ test("topluluk sağlık dosyaları bulunur", () => {
   }
 });
 
-test("README GitHub topluluğu için hediye tonunu anlatır", () => {
+test("README GitHub topluluğu için hediye tonunu sade anlatır", () => {
   const readme = read("README.md");
 
   assert.match(readme, /topluluğa küçük bir hediye/u);
-  assert.match(readme, /Divan karar günlüğü/u);
+  assert.match(readme, /Proje ilkeleri/u);
+  assert.doesNotMatch(readme, /Divan karar günlüğü|ADOPT|ADAPT|REFERENCE|REJECT/u);
   assert.match(readme, /MIT/u);
   assert.match(readme, /Katkı/u);
 });
@@ -43,7 +44,7 @@ test("GitHub şablonları ve test workflow'u bulunur", () => {
 test("package metadata is ready for a public GitHub repository", () => {
   const pkg = JSON.parse(read("package.json"));
 
-  assert.equal(pkg.name, "seda-su");
+  assert.equal(pkg.name, "ada-su");
   assert.equal(pkg.private, undefined);
   assert.equal(pkg.license, "MIT");
   assert.match(pkg.description, /water reminder/u);

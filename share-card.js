@@ -1,6 +1,6 @@
 export function buildShareText({ glasses, goal, score, streak, rivalName, cupsToPass }) {
   const lines = [
-    `Seda bugün ${glasses} / ${goal} bardak içti.`,
+    `Ada bugün ${glasses} / ${goal} bardak içti.`,
     `${score} puan · ${streak} günlük seri`,
   ];
 
@@ -46,7 +46,7 @@ export function createShareCardBlob(canvas, data) {
   context.fillStyle = "#60715B";
   context.font = "700 32px -apple-system, BlinkMacSystemFont, sans-serif";
   context.letterSpacing = "4px";
-  context.fillText("SEDA SU", 88, 104);
+  context.fillText("ADA SU", 88, 104);
 
   context.fillStyle = "#1C1C1E";
   context.font = "750 76px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -111,8 +111,8 @@ export async function shareOrDownload(data, environment = {}) {
   const FileType = environment.File ?? File;
   const canvas = environment.canvas ?? doc.createElement("canvas");
   const blob = await createShareCardBlob(canvas, data);
-  const file = new FileType([blob], "seda-su-meydan-okuma.png", { type: "image/png" });
-  const shareData = { files: [file], title: "Seda Su", text: buildShareText(data) };
+  const file = new FileType([blob], "ada-su-meydan-okuma.png", { type: "image/png" });
+  const shareData = { files: [file], title: "Ada Su", text: buildShareText(data) };
 
   if (typeof nav.share === "function" && typeof nav.canShare === "function" && nav.canShare(shareData)) {
     await nav.share(shareData);

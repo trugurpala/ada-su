@@ -4,7 +4,7 @@ What changed?
 
 ## Why
 
-Why is this useful for Seda Su users or contributors?
+Why is this useful for Ada Su users or contributors?
 
 ## Checks
 

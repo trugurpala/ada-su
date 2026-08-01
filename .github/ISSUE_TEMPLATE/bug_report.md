@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report something broken in Seda Su
+about: Report something broken in Ada Su
 title: "[Bug]: "
 labels: bug
 assignees: ""

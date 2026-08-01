@@ -524,7 +524,7 @@ footer {
   gap: 9px;
 }
 
-.race-row.is-seda .race-name {
+.race-row.is-ada .race-name {
   color: var(--black);
   font-weight: 780;
 }

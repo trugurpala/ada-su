@@ -8,8 +8,9 @@ const app = read("app.js").replaceAll("su-fermani-state-v1", "storage-key");
 const readme = read("README.md");
 const visibleCopy = `${html}\n${app}\n${readme}`;
 
-test("arayüz Seda Su adını ve güncel ana mesajları kullanır", () => {
-  assert.match(html, /<title>Seda Su<\/title>/u);
+test("arayüz Ada Su adını ve güncel ana mesajları kullanır", () => {
+  assert.match(html, /<title>Ada Su<\/title>/u);
+  assert.match(visibleCopy, /Ada için sakin su hatırlatıcısı/u);
   assert.match(visibleCopy, /Bugün kendine iyi bak\./u);
   assert.match(visibleCopy, /Su zamanı/u);
 });
@@ -21,6 +22,14 @@ test("kullanıcıya görünen metinlerde Osmanlı teması kalmaz", () => {
   );
 });
 
+test("public yüzeylerde eski Seda ve Divan iç jargon izleri kalmaz", () => {
+  assert.doesNotMatch(
+    visibleCopy,
+    /Seda Su|Günaydın Seda|23 yaşında|Divan karar günlüğü|ADOPT|ADAPT|REFERENCE|REJECT/u,
+  );
+  assert.match(visibleCopy, /Proje ilkeleri/u);
+});
+
 test("sosyal motivasyon yüzeyi açık ve doğrudan metinler kullanır", () => {
   assert.match(visibleCopy, /Bugünün meydan okuması/u);
   assert.match(visibleCopy, /Arkadaşlarına meydan oku/u);
@@ -28,8 +37,8 @@ test("sosyal motivasyon yüzeyi açık ve doğrudan metinler kullanır", () => {
   assert.match(visibleCopy, /günlük seri/u);
 });
 
-test("Divan iterasyonu Seda ve arkadaş yarışı metinlerini gösterir", () => {
-  assert.match(visibleCopy, /23 yaşında, İstanbul temposunda/u);
+test("Ada arkadaş yarışı metinlerini gösterir", () => {
+  assert.match(visibleCopy, /Ada için sakin su hatırlatıcısı/u);
   assert.match(visibleCopy, /Yakın hedef/u);
   assert.match(visibleCopy, /Arkadaş ritmi/u);
   assert.match(visibleCopy, /Haftalık ritim/u);

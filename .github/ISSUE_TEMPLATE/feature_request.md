@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a small improvement for Seda Su
+about: Suggest a small improvement for Ada Su
 title: "[Idea]: "
 labels: enhancement
 assignees: ""

@@ -1,6 +1,6 @@
 # Contributing
 
-Seda Su is intentionally small. Contributions are welcome when they keep the app friendly, local-first, and easy to understand.
+Ada Su is intentionally small. Contributions are welcome when they keep the app friendly, local-first, and easy to understand.
 
 ## Local setup
 
