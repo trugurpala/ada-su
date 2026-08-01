@@ -1,0 +1,22 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const html = read("index.html");
+const app = read("app.js").replaceAll("su-fermani-state-v1", "storage-key");
+const readme = read("README.md");
+const visibleCopy = `${html}\n${app}\n${readme}`;
+
+test("arayüz Seda Su adını ve güncel ana mesajları kullanır", () => {
+  assert.match(html, /<title>Seda Su<\/title>/u);
+  assert.match(visibleCopy, /Bugün kendine iyi bak\./u);
+  assert.match(visibleCopy, /Su zamanı/u);
+});
+
+test("kullanıcıya görünen metinlerde Osmanlı teması kalmaz", () => {
+  assert.doesNotMatch(
+    visibleCopy,
+    /ferman|sultan|padişah|saray|nöbetçi|hüküm|hünkâr|mahsus|devlet/iu,
+  );
+});

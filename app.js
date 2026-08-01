@@ -67,8 +67,8 @@ function render(now = new Date()) {
   elements.count.textContent = String(state.glasses);
   elements.fill.style.height = `${progress}%`;
   elements.progressLabel.textContent = state.glasses >= state.goal
-    ? `Seda, günlük hedef tamam: ${state.glasses} bardak!`
-    : `Seda bugün ${state.glasses} / ${state.goal} bardak içti`;
+    ? `Günlük hedef tamamlandı: ${state.glasses} bardak!`
+    : `Bugün ${state.glasses} / ${state.goal} bardak`;
   elements.undoGlass.disabled = state.glasses === 0;
   elements.dateStamp.textContent = formatDate(now);
   elements.reminderToggle.checked = state.reminderEnabled;
@@ -79,8 +79,8 @@ function render(now = new Date()) {
   }
 
   elements.nextReminder.textContent = state.reminderEnabled && state.nextReminderAt
-    ? `Şehrin nöbetçisi ${formatCountdown(state.nextReminderAt - now.getTime())} sonra seslenecek.`
-    : "Şehrin nöbetçisi şu an istirahatte.";
+    ? `Sonraki hatırlatma: ${formatCountdown(state.nextReminderAt - now.getTime())}`
+    : "Hatırlatıcı kapalı.";
 }
 
 function commit(nextState, message) {
@@ -152,7 +152,7 @@ function playReminderSound() {
 
 function recordGlass(fromDecree = false) {
   const next = resetReminderClock(addGlass(state));
-  commit(next, state.glasses + 1 >= state.goal ? "23'lük enerji tamam: Günlük hedef bitti!" : "İstanbul temposuna bir bardaklık mola eklendi.");
+  commit(next, state.glasses + 1 >= state.goal ? "Günlük hedef tamamlandı!" : "Bir bardak eklendi.");
   if (fromDecree) closeDecree();
 }
 
@@ -170,13 +170,13 @@ elements.undoGlass.addEventListener("click", () => {
 elements.reminderToggle.addEventListener("change", () => {
   prepareAudio();
   const enabling = !state.reminderEnabled;
-  commit(toggleReminder(state), enabling ? "Şehrin nöbetçisi göreve başladı." : "Şehrin nöbetçisi istirahate çekildi.");
+  commit(toggleReminder(state), enabling ? "Hatırlatıcı açık." : "Hatırlatıcı kapalı.");
 });
 
 for (const input of elements.intervalInputs) {
   input.addEventListener("change", () => {
     const next = resetReminderClock(setIntervalMinutes(state, Number(input.value)));
-    commit(next, `Ferman aralığı ${input.value} dakika oldu.`);
+    commit(next, `Hatırlatma aralığı ${input.value} dakika oldu.`);
   });
 }
 

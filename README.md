@@ -1,6 +1,6 @@
-# Su Fermanı
+# Seda Su
 
-İstanbul'da yaşayan 23 yaşındaki Seda'nın günlük 8 bardak su hedefini takip eden, “Padişahın Su Fermanı” temalı mobil öncelikli web uygulaması.
+İstanbul'da yaşayan 23 yaşındaki Seda'nın günlük 8 bardak su hedefini takip eden mobil öncelikli web uygulaması.
 
 ## Çalıştırma
 
@@ -24,7 +24,7 @@ Bilgisayarın yerel IP adresini kullanarak iPhone'da `http://BILGISAYAR-IP:4173`
 
 - Günlük 8 bardak hedefi ve geri alma
 - 15, 30, 45 veya 60 dakikalık hatırlatma
-- Tarayıcı içi ses, titreşim desteği ve görsel ferman
+- Tarayıcı içi ses, titreşim desteği ve ekran uyarısı
 - Tarayıcı yenilendiğinde korunan günlük ilerleme
 - Yeni günde otomatik sıfırlama
 
