@@ -6,6 +6,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 const html = read("index.html");
 const app = read("app.js").replaceAll("su-fermani-state-v1", "storage-key");
 const readme = read("README.md");
+const manifest = read("manifest.webmanifest");
 const visibleCopy = `${html}\n${app}\n${readme}`;
 
 test("arayüz Ada Su adını ve güncel ana mesajları kullanır", () => {
@@ -43,4 +44,11 @@ test("Ada kişisel ritim ve hedef metinlerini gösterir", () => {
   assert.match(visibleCopy, /Ada'nın ritmi/u);
   assert.doesNotMatch(visibleCopy, /Arkadaş ritmi|yerel yarış|Ece|Mina|Duru|Arkadaşlarına meydan oku/u);
   assert.match(visibleCopy, /Haftalık ritim/u);
+});
+
+test("iPhone ana ekran kurulumu için meta ve manifest bağlantısı bulunur", () => {
+  assert.match(html, /rel="manifest" href="\.\/manifest\.webmanifest"/u);
+  assert.match(html, /apple-mobile-web-app-capable/u);
+  assert.match(html, /apple-touch-icon/u);
+  assert.match(manifest, /"display": "standalone"/u);
 });

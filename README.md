@@ -33,6 +33,7 @@ Bilgisayarın yerel IP adresini kullanarak iPhone'da `http://BILGISAYAR-IP:4173`
 - Tamamlanan hedefler için günlük seri takibi
 - Ada'nın kişisel ritmi, sıradaki hedef ve haftalık ritim özeti
 - iPhone paylaşım menüsü veya PNG indirme ile başarı kartı
+- iPhone ana ekrana eklenebilen ve çevrimdışı açılabilen PWA kabuğu
 
 ## Proje ilkeleri
 
@@ -43,7 +44,7 @@ Bilgisayarın yerel IP adresini kullanarak iPhone'da `http://BILGISAYAR-IP:4173`
 
 ## Bilinen sınırlar
 
-Hatırlatmalar yalnızca sayfa tarayıcıda açıkken çalışır. Uygulama kapalıyken iPhone sistem bildirimi için sonraki aşamada ana ekrana kurulabilen PWA ve çevrim içi bildirim servisi eklenebilir.
+Hatırlatmalar yalnızca sayfa tarayıcıda açıkken çalışır. iPhone'da Safari paylaş menüsünden “Ana Ekrana Ekle” seçildiğinde Ada Su uygulama gibi açılır ve temel ekranı çevrimdışı da yüklenir; sistem bildirimi bu sürümde yoktur.
 
 Başarı kartı Ada'nın ilerlemesini, puanını, serisini ve sıradaki kişisel hedefini gösterir. Uygulama gerçek arkadaş hesabı, canlı liste veya çevrim içi sıralama iddiasında bulunmaz; sosyal bölüm yalnızca dürüst paylaşım için tasarlanmıştır.
 

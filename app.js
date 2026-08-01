@@ -22,6 +22,14 @@ import { shareOrDownload } from "./share-card.js";
 
 const STORAGE_KEY = "su-fermani-state-v1";
 const MOTIVATION_STORAGE_KEY = "ada-su-motivation-v1";
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // Offline enhancement is optional; the app remains usable online.
+    });
+  }, { once: true });
+}
 const $ = (selector) => document.querySelector(selector);
 const elements = {
   addGlass: $("#add-glass"),

@@ -13,6 +13,8 @@ const path = require("node:path");
 
   await page.goto(process.env.BASE_URL || "http://127.0.0.1:4173");
   await page.waitForLoadState("networkidle");
+  if (!await page.evaluate(() => "serviceWorker" in navigator)) throw new Error("Service worker API yok");
+  if (!await page.evaluate(async () => Boolean(await navigator.serviceWorker.getRegistration()))) throw new Error("PWA service worker kaydolmadı");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.waitForLoadState("networkidle");

@@ -64,3 +64,17 @@ test("GitHub release checklist covers maintainer launch steps", () => {
   assert.match(checklist, /Vulnerability reporting/u);
   assert.match(checklist, /Branch protection/u);
 });
+
+test("PWA kurulumu için manifest ve service worker hazırdır", () => {
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+  assert.equal(manifest.name, "Ada Su");
+  assert.equal(manifest.short_name, "Ada Su");
+  assert.equal(manifest.start_url, "/");
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.icons.length >= 2, true);
+
+  const worker = read("sw.js");
+  assert.match(worker, /addEventListener\("install"/u);
+  assert.match(worker, /addEventListener\("fetch"/u);
+  assert.match(worker, /caches\.open/u);
+});
