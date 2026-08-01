@@ -19,6 +19,10 @@ const path = require("node:path");
 
   if (await page.title() !== "Seda Su") throw new Error("Sayfa başlığı Seda Su değil");
   if (!await page.locator("#decree-title").innerText().then((text) => text.includes("Su zamanı"))) throw new Error("Güncel uyarı metni bulunamadı");
+  if (!await page.locator("#daily-insight").innerText().then((text) => text.includes("İstanbul"))) throw new Error("Günlük içgörü görünmedi");
+  if (await page.locator("#race-list .race-row").count() < 4) throw new Error("Arkadaş yarışı görünmedi");
+  if (!await page.locator("#closest-rival").innerText().then((text) => text.includes("Yakın hedef"))) throw new Error("Yakın hedef görünmedi");
+  if (await page.locator("#weekly-rhythm .rhythm-day").count() !== 7) throw new Error("Haftalık ritim eksik");
   const sage = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--sage").trim().toLowerCase());
   if (sage !== "#a8b89a") throw new Error(`Ada Çayı rengi yanlış: ${sage || "tanımsız"}`);
   if (await page.locator("#glass-count").innerText() !== "0") throw new Error("Başlangıç sayacı 0 değil");

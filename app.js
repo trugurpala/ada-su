@@ -10,8 +10,12 @@ import {
   BADGES,
   calculateStreak,
   createMotivationState,
+  getClosestRival,
+  getDailyInsight,
   getDailyMessage,
+  getFriendRace,
   getScore,
+  getWeeklyRhythm,
   recordProgress,
 } from "./motivation-state.js";
 import { shareOrDownload } from "./share-card.js";
@@ -27,6 +31,7 @@ const elements = {
   closeDecree: $("#close-decree"),
   count: $("#glass-count"),
   dateStamp: $("#date-stamp"),
+  dailyInsight: $("#daily-insight"),
   dailyScore: $("#daily-score"),
   decree: $("#decree"),
   decreeDrank: $("#decree-drank"),
@@ -36,11 +41,14 @@ const elements = {
   nextReminder: $("#next-reminder"),
   progressLabel: $("#progress-label"),
   reminderToggle: $("#reminder-toggle"),
+  raceList: $("#race-list"),
+  closestRival: $("#closest-rival"),
   shareStatus: $("#share-status"),
   streakCount: $("#streak-count"),
   switchLabel: $(".switch-label"),
   toast: $("#toast"),
   undoGlass: $("#undo-glass"),
+  weeklyRhythm: $("#weekly-rhythm"),
 };
 
 let state = createState(loadSavedState());
@@ -90,6 +98,40 @@ function formatCountdown(milliseconds) {
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
 }
 
+function renderFriendRace(race) {
+  elements.raceList.replaceChildren(...race.map((entry) => {
+    const row = document.createElement("div");
+    row.className = `race-row${entry.isSeda ? " is-seda" : ""}`;
+    row.style.setProperty("--race-progress", `${entry.score}%`);
+    row.setAttribute("aria-label", `${entry.name}: ${entry.glasses} bardak, ${entry.score} puan`);
+    row.innerHTML = `
+      <span class="race-name">${entry.name}<small>${entry.cityNote}</small></span>
+      <span class="race-bar" aria-hidden="true"><span></span></span>
+      <strong>${entry.glasses}</strong>
+    `;
+    return row;
+  }));
+}
+
+function renderClosestRival(rival) {
+  elements.closestRival.textContent = rival
+    ? `Yakın hedef: ${rival.name}. Geçmek için ${rival.cupsToPass} bardak daha.`
+    : "Yakın hedef: bugün lider sensin.";
+}
+
+function renderWeeklyRhythm(days) {
+  elements.weeklyRhythm.replaceChildren(...days.map((day) => {
+    const item = document.createElement("div");
+    item.className = `rhythm-day${day.reached ? " is-reached" : ""}${day.isToday ? " is-today" : ""}`;
+    item.setAttribute("aria-label", `${day.label}: ${day.glasses} bardak`);
+    item.innerHTML = `
+      <span class="rhythm-fill" style="height: ${Math.min(100, day.glasses * 12.5)}%"></span>
+      <small>${day.label}</small>
+    `;
+    return item;
+  }));
+}
+
 function render(now = new Date()) {
   const progress = Math.min(100, (state.glasses / state.goal) * 100);
   elements.count.textContent = String(state.glasses);
@@ -98,8 +140,12 @@ function render(now = new Date()) {
     ? `Günlük hedef tamamlandı: ${state.glasses} bardak!`
     : `Bugün ${state.glasses} / ${state.goal} bardak`;
   elements.motivationMessage.textContent = getDailyMessage(state.glasses, state.goal);
+  elements.dailyInsight.textContent = getDailyInsight(state.glasses, state.goal, now);
   elements.dailyScore.textContent = String(getScore(state.glasses, state.goal));
   elements.streakCount.textContent = `${calculateStreak(motivationState.history, now, state.goal)} günlük seri`;
+  renderFriendRace(getFriendRace(state.glasses, state.goal));
+  renderClosestRival(getClosestRival(state.glasses, state.goal));
+  renderWeeklyRhythm(getWeeklyRhythm(motivationState.history, now, state.goal, state.glasses));
   elements.badgeList.replaceChildren(...BADGES.map((badge) => {
     const unlocked = motivationState.unlockedBadges.includes(badge.id);
     const item = document.createElement("div");

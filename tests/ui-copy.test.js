@@ -27,3 +27,10 @@ test("sosyal motivasyon yüzeyi açık ve doğrudan metinler kullanır", () => {
   assert.match(visibleCopy, /Rozetler/u);
   assert.match(visibleCopy, /günlük seri/u);
 });
+
+test("Divan iterasyonu Seda ve arkadaş yarışı metinlerini gösterir", () => {
+  assert.match(visibleCopy, /23 yaşında, İstanbul temposunda/u);
+  assert.match(visibleCopy, /Yakın hedef/u);
+  assert.match(visibleCopy, /Arkadaş ritmi/u);
+  assert.match(visibleCopy, /Haftalık ritim/u);
+});

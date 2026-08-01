@@ -77,6 +77,13 @@ button { -webkit-tap-highlight-color: transparent; }
   font-weight: 600;
 }
 
+.context-line {
+  margin: 2px 0 0;
+  color: rgba(96, 113, 91, .82);
+  font-size: .64rem;
+  font-weight: 650;
+}
+
 h1,
 h2,
 p { margin-top: 0; }
@@ -122,10 +129,20 @@ h1 {
 
 .motivation-message {
   min-height: 20px;
-  margin-bottom: 20px;
+  margin-bottom: 7px;
   color: var(--sage-deep);
   font-size: .77rem;
   font-weight: 650;
+}
+
+.daily-insight {
+  max-width: 330px;
+  min-height: 34px;
+  margin: 0 auto 19px;
+  color: rgba(28, 28, 30, .62);
+  font-size: .76rem;
+  font-weight: 560;
+  line-height: 1.45;
 }
 
 .progress-orb {
@@ -429,6 +446,8 @@ footer {
 
 .social-heading,
 .badge-heading,
+.race-heading,
+.rhythm-heading,
 .challenge-summary {
   display: flex;
   align-items: center;
@@ -437,7 +456,9 @@ footer {
 }
 
 .social-heading h2,
-.badge-heading h3 {
+.badge-heading h3,
+.race-heading h3,
+.rhythm-heading h3 {
   margin: 0;
   letter-spacing: -.035em;
 }
@@ -482,7 +503,122 @@ footer {
 .challenge-summary span { color: rgba(28, 28, 30, .6); font-size: .65rem; }
 
 .badge-heading h3 { font-size: .84rem; }
-.badge-heading > span { color: rgba(28, 28, 30, .55); font-size: .65rem; }
+.badge-heading > span,
+.race-heading > span,
+.rhythm-heading > span { color: rgba(28, 28, 30, .55); font-size: .65rem; }
+
+.race-heading h3,
+.rhythm-heading h3 { font-size: .84rem; }
+
+.race-list {
+  display: grid;
+  gap: 8px;
+  margin: 11px 0 10px;
+}
+
+.race-row {
+  display: grid;
+  grid-template-columns: minmax(70px, .75fr) minmax(95px, 1fr) 30px;
+  min-height: 39px;
+  align-items: center;
+  gap: 9px;
+}
+
+.race-row.is-seda .race-name {
+  color: var(--black);
+  font-weight: 780;
+}
+
+.race-name {
+  min-width: 0;
+  color: rgba(28, 28, 30, .67);
+  font-size: .73rem;
+  font-weight: 680;
+  line-height: 1.05;
+}
+
+.race-name small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(28, 28, 30, .45);
+  font-size: .53rem;
+  font-weight: 650;
+}
+
+.race-bar {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .38);
+}
+
+.race-bar span {
+  display: block;
+  width: var(--race-progress);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sage-deep), var(--mist-blue));
+}
+
+.race-row strong {
+  color: rgba(28, 28, 30, .72);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.closest-rival {
+  margin: 2px 0 17px;
+  padding: 10px 12px;
+  border-left: 3px solid rgba(96, 113, 91, .52);
+  color: rgba(28, 28, 30, .7);
+  background: rgba(255, 255, 255, .32);
+  font-size: .7rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.weekly-rhythm {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  height: 76px;
+  margin: 11px 0 17px;
+  align-items: end;
+}
+
+.rhythm-day {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  align-items: end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .3);
+}
+
+.rhythm-day small {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 7px;
+  color: rgba(28, 28, 30, .55);
+  font-size: .49rem;
+  font-weight: 760;
+}
+
+.rhythm-fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: 6px;
+  background: rgba(255, 255, 255, .5);
+}
+
+.rhythm-day.is-reached .rhythm-fill { background: rgba(96, 113, 91, .62); }
+.rhythm-day.is-today { outline: 1px solid rgba(28, 28, 30, .18); }
 
 .badge-list {
   display: grid;

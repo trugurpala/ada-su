@@ -108,8 +108,8 @@ export function getDailyInsight(glasses, goal = 8, now = new Date()) {
   if (glasses >= goal) return "Hedef tamam; akşam İstanbul ritmi sana kaldı.";
   const hour = now.getHours();
   if (hour < 12) return "İstanbul sabahı için hafif bir başlangıç: ilk iki bardak ritmi kurar.";
-  if (hour < 18) return "öğleden sonra temposu geldi; çantana ya da masaya bir bardak daha yakışır.";
-  return "Akşam planına geçmeden küçük bir su molası iyi gelir.";
+  if (hour < 18) return "İstanbul'da öğleden sonra temposu geldi; çantana ya da masaya bir bardak daha yakışır.";
+  return "İstanbul akşamına geçmeden küçük bir su molası iyi gelir.";
 }
 
 function rhythmLabel(date, isToday) {
