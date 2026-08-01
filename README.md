@@ -1,0 +1,39 @@
+# Su Fermanı
+
+Seda'nın günlük 8 bardak su hedefini takip eden, “Padişahın Su Fermanı” temalı mobil öncelikli web uygulaması.
+
+## Çalıştırma
+
+Proje klasöründe:
+
+```powershell
+python -m http.server 4173
+```
+
+Ardından tarayıcıda `http://localhost:4173` adresini açın.
+
+Telefondan aynı Wi-Fi ağı üzerinden denemek için sunucuyu aşağıdaki gibi başlatın:
+
+```powershell
+python -m http.server 4173 --bind 0.0.0.0
+```
+
+Bilgisayarın yerel IP adresini kullanarak iPhone'da `http://BILGISAYAR-IP:4173` adresini açın.
+
+## Özellikler
+
+- Günlük 8 bardak hedefi ve geri alma
+- 15, 30, 45 veya 60 dakikalık hatırlatma
+- Tarayıcı içi ses, titreşim desteği ve görsel ferman
+- Tarayıcı yenilendiğinde korunan günlük ilerleme
+- Yeni günde otomatik sıfırlama
+
+## Bilinen sınır
+
+Bu hızlı ilk sürümde hatırlatmalar yalnızca sayfa tarayıcıda açıkken çalışır. Uygulama kapalıyken iPhone sistem bildirimi için sonraki aşamada ana ekrana kurulabilen PWA ve çevrim içi bildirim servisi eklenebilir.
+
+## Test
+
+```powershell
+npm.cmd test
+```
