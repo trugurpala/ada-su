@@ -59,49 +59,36 @@ export function getDailyMessage(glasses, goal = 8) {
   return "Bugünün hedefi tamam. Harikasın!";
 }
 
-export const FRIEND_RIVALS = Object.freeze([
-  { id: "ece", name: "Ece", cityNote: "Kadıköy", glasses: 6 },
-  { id: "mina", name: "Mina", cityNote: "Beşiktaş", glasses: 4 },
-  { id: "duru", name: "Duru", cityNote: "Moda", glasses: 2 },
-]);
-
-export function getFriendRace(glasses, goal = 8) {
-  const adaGlasses = Math.max(0, Number.isFinite(glasses) ? glasses : 0);
-  const participants = [
-    {
-      id: "ada",
-      name: "Ada",
-      cityNote: "İstanbul",
-      glasses: adaGlasses,
-      score: getScore(adaGlasses, goal),
-      isAda: true,
-    },
-    ...FRIEND_RIVALS.map((friend) => ({
-      ...friend,
-      score: getScore(friend.glasses, goal),
+export function getPersonalMilestones(glasses, goal = 8) {
+  const current = Math.max(0, Number.isFinite(glasses) ? glasses : 0);
+  const target = Math.max(1, Number.isFinite(goal) ? goal : 8);
+  const milestones = [
+    { id: "first-drop", name: "İlk yudum", targetGlasses: 1 },
+    { id: "halfway", name: "Yarı yol", targetGlasses: Math.min(4, target) },
+    { id: "daily-goal", name: "Günlük hedef", targetGlasses: target },
+  ];
+  return [
+    { id: "ada", name: "Ada", cityNote: "bugünkü ritim", glasses: current, score: getScore(current, target), isAda: true },
+    ...milestones.filter((entry, index, all) => index === all.findIndex((item) => item.targetGlasses === entry.targetGlasses)).map((entry) => ({
+      ...entry,
+      glasses: entry.targetGlasses,
+      score: getScore(entry.targetGlasses, target),
+      reached: current >= entry.targetGlasses,
       isAda: false,
     })),
   ];
-
-  return participants.sort((left, right) => {
-    if (right.glasses !== left.glasses) return right.glasses - left.glasses;
-    return Number(right.isAda) - Number(left.isAda);
-  });
 }
 
-export function getClosestRival(glasses, goal = 8) {
-  if (glasses >= goal) return null;
+export function getNextMilestone(glasses, goal = 8) {
   const current = Math.max(0, Number.isFinite(glasses) ? glasses : 0);
-  const rival = FRIEND_RIVALS
-    .filter((friend) => friend.glasses >= current)
-    .sort((left, right) => left.glasses - right.glasses)[0];
-
-  if (!rival) return null;
-  return {
-    name: rival.name,
-    glasses: rival.glasses,
-    cupsToPass: rival.glasses - current + 1,
-  };
+  const target = Math.max(1, Number.isFinite(goal) ? goal : 8);
+  const milestone = getPersonalMilestones(current, target)
+    .find((entry) => !entry.isAda && entry.targetGlasses > current);
+  return milestone ? {
+    name: milestone.name,
+    targetGlasses: milestone.targetGlasses,
+    cupsRemaining: milestone.targetGlasses - current,
+  } : null;
 }
 
 export function getDailyInsight(glasses, goal = 8, now = new Date()) {

@@ -10,10 +10,10 @@ import {
   BADGES,
   calculateStreak,
   createMotivationState,
-  getClosestRival,
+  getNextMilestone,
   getDailyInsight,
   getDailyMessage,
-  getFriendRace,
+  getPersonalMilestones,
   getScore,
   getWeeklyRhythm,
   recordProgress,
@@ -98,14 +98,14 @@ function formatCountdown(milliseconds) {
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
 }
 
-function renderFriendRace(race) {
-  elements.raceList.replaceChildren(...race.map((entry) => {
+function renderPersonalRhythm(rhythm) {
+  elements.raceList.replaceChildren(...rhythm.map((entry) => {
     const row = document.createElement("div");
     row.className = `race-row${entry.isAda ? " is-ada" : ""}`;
     row.style.setProperty("--race-progress", `${entry.score}%`);
     row.setAttribute("aria-label", `${entry.name}: ${entry.glasses} bardak, ${entry.score} puan`);
     row.innerHTML = `
-      <span class="race-name">${entry.name}<small>${entry.cityNote}</small></span>
+      <span class="race-name">${entry.name}<small>${entry.cityNote ?? `${entry.targetGlasses} bardak hedefi`}</small></span>
       <span class="race-bar" aria-hidden="true"><span></span></span>
       <strong>${entry.glasses}</strong>
     `;
@@ -113,10 +113,10 @@ function renderFriendRace(race) {
   }));
 }
 
-function renderClosestRival(rival) {
-  elements.closestRival.textContent = rival
-    ? `Yakın hedef: ${rival.name}. Geçmek için ${rival.cupsToPass} bardak daha.`
-    : "Yakın hedef: bugün lider sensin.";
+function renderNextMilestone(milestone) {
+  elements.closestRival.textContent = milestone
+    ? `Sıradaki hedef: ${milestone.name}. ${milestone.cupsRemaining} bardak daha.`
+    : "Sıradaki hedef tamamlandı. Bugünkü ritmin harika.";
 }
 
 function renderWeeklyRhythm(days) {
@@ -143,8 +143,8 @@ function render(now = new Date()) {
   elements.dailyInsight.textContent = getDailyInsight(state.glasses, state.goal, now);
   elements.dailyScore.textContent = String(getScore(state.glasses, state.goal));
   elements.streakCount.textContent = `${calculateStreak(motivationState.history, now, state.goal)} günlük seri`;
-  renderFriendRace(getFriendRace(state.glasses, state.goal));
-  renderClosestRival(getClosestRival(state.glasses, state.goal));
+  renderPersonalRhythm(getPersonalMilestones(state.glasses, state.goal));
+  renderNextMilestone(getNextMilestone(state.glasses, state.goal));
   renderWeeklyRhythm(getWeeklyRhythm(motivationState.history, now, state.goal, state.glasses));
   elements.badgeList.replaceChildren(...BADGES.map((badge) => {
     const unlocked = motivationState.unlockedBadges.includes(badge.id);
@@ -296,19 +296,19 @@ elements.challengeShare.addEventListener("click", async () => {
   elements.shareStatus.textContent = "Kart hazırlanıyor…";
   try {
     const streak = calculateStreak(motivationState.history, new Date(), state.goal);
-    const rival = getClosestRival(state.glasses, state.goal);
+    const milestone = getNextMilestone(state.glasses, state.goal);
     await shareOrDownload({
       glasses: state.glasses,
       goal: state.goal,
       score: getScore(state.glasses, state.goal),
       streak,
-      rivalName: rival?.name,
-      cupsToPass: rival?.cupsToPass,
+      milestoneName: milestone?.name,
+      cupsRemaining: milestone?.cupsRemaining,
     });
     motivationState = { ...motivationState, sharedCount: motivationState.sharedCount + 1 };
     persist();
-    elements.shareStatus.textContent = "Meydan okuma hazır.";
-    showToast("Meydan okuma kartın hazır.");
+    elements.shareStatus.textContent = "Başarı kartın hazır.";
+    showToast("Başarı kartın hazır.");
   } catch (error) {
     if (error?.name === "AbortError") {
       elements.shareStatus.textContent = "";
@@ -318,7 +318,7 @@ elements.challengeShare.addEventListener("click", async () => {
   } finally {
     elements.challengeShare.disabled = false;
     elements.challengeShare.removeAttribute("aria-busy");
-    elements.challengeShare.innerHTML = "<span aria-hidden=\"true\">↗</span> Arkadaşlarına meydan oku";
+    elements.challengeShare.innerHTML = "<span aria-hidden=\"true\">↗</span> Başarı kartını paylaş";
   }
 });
 

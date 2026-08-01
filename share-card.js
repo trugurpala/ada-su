@@ -1,14 +1,14 @@
-export function buildShareText({ glasses, goal, score, streak, rivalName, cupsToPass }) {
+export function buildShareText({ glasses, goal, score, streak, milestoneName, cupsRemaining }) {
   const lines = [
     `Ada bugün ${glasses} / ${goal} bardak içti.`,
     `${score} puan · ${streak} günlük seri`,
   ];
 
-  if (rivalName && cupsToPass) {
-    lines.push(`Yakın hedef: ${rivalName}. ${cupsToPass} bardakla geçiliyor.`);
+  if (milestoneName && cupsRemaining) {
+    lines.push(`Sıradaki hedef: ${milestoneName}. ${cupsRemaining} bardak daha.`);
   }
 
-  lines.push("Beni geçebilir misin?");
+  lines.push("Sen de bugünkü ritmini yakala.");
   return lines.join("\n");
 }
 
@@ -87,12 +87,12 @@ export function createShareCardBlob(canvas, data) {
   context.textAlign = "center";
   context.fillStyle = "#1C1C1E";
   context.font = "750 46px -apple-system, BlinkMacSystemFont, sans-serif";
-  drawCenteredText(context, data.rivalName ? `Yakın hedef: ${data.rivalName}` : "Beni geçebilir misin?", 1180);
+  drawCenteredText(context, data.milestoneName ? `Sıradaki hedef: ${data.milestoneName}` : "Bugünkü ritim tamam", 1180);
   context.fillStyle = "#6F756D";
   context.font = "600 27px -apple-system, BlinkMacSystemFont, sans-serif";
   drawCenteredText(
     context,
-    data.rivalName ? `${data.cupsToPass} bardakla geç, kartı arkadaşına gönder.` : "Arkadaşına gönder, bugünün yarışını başlat.",
+    data.milestoneName ? `${data.cupsRemaining} bardak daha; ritmini paylaş.` : "Bugünkü ritmini paylaş.",
     1242,
   );
 
