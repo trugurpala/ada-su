@@ -14,6 +14,7 @@ import {
   getScore,
   recordProgress,
 } from "./motivation-state.js";
+import { shareOrDownload } from "./share-card.js";
 
 const STORAGE_KEY = "su-fermani-state-v1";
 const MOTIVATION_STORAGE_KEY = "seda-su-motivation-v1";
@@ -241,6 +242,36 @@ for (const input of elements.intervalInputs) {
     commit(next, `Hatırlatma aralığı ${input.value} dakika oldu.`);
   });
 }
+
+elements.challengeShare.addEventListener("click", async () => {
+  elements.challengeShare.disabled = true;
+  elements.challengeShare.setAttribute("aria-busy", "true");
+  elements.challengeShare.innerHTML = "<span aria-hidden=\"true\">•••</span> Kart hazırlanıyor…";
+  elements.shareStatus.textContent = "Kart hazırlanıyor…";
+  try {
+    const streak = calculateStreak(motivationState.history, new Date(), state.goal);
+    await shareOrDownload({
+      glasses: state.glasses,
+      goal: state.goal,
+      score: getScore(state.glasses, state.goal),
+      streak,
+    });
+    motivationState = { ...motivationState, sharedCount: motivationState.sharedCount + 1 };
+    persist();
+    elements.shareStatus.textContent = "Meydan okuma hazır.";
+    showToast("Meydan okuma kartın hazır.");
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      elements.shareStatus.textContent = "";
+    } else {
+      elements.shareStatus.textContent = "Kart oluşturulamadı. Tekrar dene.";
+    }
+  } finally {
+    elements.challengeShare.disabled = false;
+    elements.challengeShare.removeAttribute("aria-busy");
+    elements.challengeShare.innerHTML = "<span aria-hidden=\"true\">↗</span> Arkadaşlarına meydan oku";
+  }
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !elements.decree.hidden) closeDecree();

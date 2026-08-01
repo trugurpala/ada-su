@@ -26,12 +26,27 @@ const path = require("node:path");
 
   await page.getByRole("button", { name: "Bir bardak içtim" }).click();
   if (await page.locator("#glass-count").innerText() !== "1") throw new Error("Bardak eklenmedi");
+  if (await page.locator("#daily-score").innerText() !== "10") throw new Error("Günlük puan artmadı");
+  if (!await page.locator(".badge.is-unlocked").first().innerText().then((text) => text.includes("İlk Yudum"))) throw new Error("İlk Yudum rozeti açılmadı");
   await page.reload();
   await page.waitForLoadState("networkidle");
   if (await page.locator("#glass-count").innerText() !== "1") throw new Error("Sayaç saklanmadı");
 
   await page.getByRole("button", { name: "Son bardağı geri al" }).click();
   if (await page.locator("#glass-count").innerText() !== "0") throw new Error("Bardak geri alınmadı");
+  await page.getByRole("button", { name: "Bir bardak içtim" }).click();
+
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "canShare", { configurable: true, value: () => false });
+    Object.defineProperty(navigator, "share", { configurable: true, value: undefined });
+    HTMLAnchorElement.prototype.click = function captureDownload() {
+      window.__downloadName = this.download;
+    };
+  });
+  await page.getByRole("button", { name: "Arkadaşlarına meydan oku" }).click();
+  await page.waitForFunction(() => document.querySelector("#share-status")?.textContent !== "Kart hazırlanıyor…");
+  if (await page.evaluate(() => window.__downloadName) !== "seda-su-meydan-okuma.png") throw new Error("Meydan okuma kartı indirilmedi");
+  if (!await page.locator("#share-status").innerText().then((text) => text.includes("hazır"))) throw new Error("Paylaşım sonucu duyurulmadı");
 
   await page.locator('label:has(input[name="interval"][value="15"])').click();
   await page.locator(".switch").click();

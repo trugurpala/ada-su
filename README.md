@@ -27,10 +27,15 @@ Bilgisayarın yerel IP adresini kullanarak iPhone'da `http://BILGISAYAR-IP:4173`
 - Tarayıcı içi ses, titreşim desteği ve ekran uyarısı
 - Tarayıcı yenilendiğinde korunan günlük ilerleme
 - Yeni günde otomatik sıfırlama
+- Günlük puan, motivasyon mesajları ve dört rozet
+- Tamamlanan hedefler için günlük seri takibi
+- iPhone paylaşım menüsü veya PNG indirme ile arkadaş meydan okuması
 
 ## Bilinen sınır
 
 Bu hızlı ilk sürümde hatırlatmalar yalnızca sayfa tarayıcıda açıkken çalışır. Uygulama kapalıyken iPhone sistem bildirimi için sonraki aşamada ana ekrana kurulabilen PWA ve çevrim içi bildirim servisi eklenebilir.
+
+Arkadaş meydan okuması paylaşılabilir kart üzerinden çalışır. Canlı arkadaş listesi ve otomatik sıralama bu sürümde bulunmaz.
 
 ## Test
 

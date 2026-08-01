@@ -433,7 +433,7 @@ footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 8px;
 }
 
 .social-heading h2,
@@ -442,11 +442,11 @@ footer {
   letter-spacing: -.035em;
 }
 
-.social-heading h2 { font-size: 1.18rem; }
+.social-heading h2 { font-size: 1.05rem; }
 
 .score-pill {
   flex: 0 0 auto;
-  padding: 9px 12px;
+  padding: 8px 10px;
   border: 1px solid rgba(255, 255, 255, .5);
   border-radius: 99px;
   background: rgba(255, 255, 255, .48);
