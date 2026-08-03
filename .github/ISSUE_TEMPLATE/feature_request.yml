@@ -1,0 +1,38 @@
+name: Özellik önerisi
+description: Ada Su için küçük ve anlaşılır bir iyileştirme önerin
+title: "[Öneri]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Hangi ihtiyaç karşılanmalı?
+      description: Önce kullanıcı sorununu veya eksikliği anlatın.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Önerdiğiniz çözüm
+      description: Nasıl çalışmasını beklediğinizi kısa bir örnekle açıklayın.
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: Ada Su ilkelerine uyum
+      description: Önerinin hesap, telemetri, reklam veya arka uç eklemeden nasıl çalışacağını açıklayın.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Düşündüğünüz alternatifler
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Göndermeden önce
+      options:
+        - label: Benzer bir öneriyi mevcut issue kayıtlarında aradım.
+          required: true
