@@ -54,9 +54,13 @@ function startStaticServer() {
     const localServer = process.env.BASE_URL ? null : await startStaticServer();
     server = localServer?.server;
     const baseUrl = process.env.BASE_URL || localServer.url;
+    const executablePath = process.env.BROWSER_PATH
+      || (process.platform === "win32" && fs.existsSync("C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe")
+        ? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        : undefined);
     browser = await chromium.launch({
       headless: true,
-      executablePath: process.env.BROWSER_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      executablePath,
     });
     const page = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 1 });
     const errors = [];
@@ -64,6 +68,20 @@ function startStaticServer() {
 
     await page.goto(baseUrl);
     await page.waitForLoadState("networkidle");
+    const manifestPaths = await page.evaluate(async () => {
+      const manifestLink = document.querySelector('link[rel="manifest"]');
+      if (!manifestLink) return null;
+      const response = await fetch(manifestLink.href);
+      const manifest = await response.json();
+      return {
+        expected: new URL("./", location.href).pathname,
+        scope: new URL(manifest.scope, response.url).pathname,
+        startUrl: new URL(manifest.start_url, response.url).pathname,
+      };
+    });
+    if (!manifestPaths) throw new Error("PWA manifest bağlantısı bulunamadı");
+    if (manifestPaths.startUrl !== manifestPaths.expected) throw new Error("PWA başlangıç yolu yayın dizininin dışında");
+    if (manifestPaths.scope !== manifestPaths.expected) throw new Error("PWA kapsamı yayın dizininin dışında");
     if (!await page.evaluate(() => "serviceWorker" in navigator)) throw new Error("Service worker API yok");
     if (!await page.evaluate(async () => Boolean(await navigator.serviceWorker.getRegistration()))) throw new Error("PWA service worker kaydolmadı");
     await page.evaluate(() => localStorage.clear());

@@ -11,6 +11,8 @@ takip veya sunucuya veri gönderimi yoktur.
 [Sınırlar](#bilinen-sınırlar) · [Destek](SUPPORT.md) ·
 [Katkı](CONTRIBUTING.md)
 
+**[Ada Su'yu çevrim içi açın](https://trugurpala.github.io/ada-su/)**
+
 ## Deneyin
 
 Proje klasöründe:
@@ -87,9 +89,10 @@ npm test
 npm run smoke
 ```
 
-Tarayıcı duman testi Windows'ta varsayılan Google Chrome kurulumunu kullanır.
-Başka bir Chromium tabanlı tarayıcı için `BROWSER_PATH` ortam değişkenini
-ayarlayabilirsiniz.
+Tarayıcı duman testi Windows'ta kurulu Google Chrome'u, diğer platformlarda
+Playwright Chromium'u kullanır. Farklı bir Chromium tabanlı tarayıcı için
+`BROWSER_PATH` ortam değişkenini ayarlayabilirsiniz. Test kendi geçici yerel
+sunucusunu başlatıp işlem sonunda kapatır.
 
 ## Destek ve güvenlik
 
