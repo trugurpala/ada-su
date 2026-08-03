@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("topluluk sağlık dosyaları bulunur", () => {
-  for (const path of ["LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "SUPPORT.md"]) {
+  for (const path of ["LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "SUPPORT.md", "CHANGELOG.md"]) {
     assert.equal(existsSync(new URL(`../${path}`, import.meta.url)), true, `${path} eksik`);
   }
 });
@@ -52,7 +52,7 @@ test("package metadata is ready for a public GitHub repository", () => {
   const pkg = JSON.parse(read("package.json"));
 
   assert.equal(pkg.name, "ada-su");
-  assert.equal(pkg.version, "1.1.0");
+  assert.equal(pkg.version, "1.1.1");
   assert.equal(pkg.private, undefined);
   assert.equal(pkg.license, "MIT");
   assert.match(pkg.description, /water reminder/u);
