@@ -36,7 +36,8 @@ duman testini de çalıştırın:
 npm run smoke
 ```
 
-Duman testi Windows'ta varsayılan Google Chrome yolunu kullanır. Farklı bir
+Duman testi kendi geçici yerel sunucusunu açıp kapatır. Windows'ta kurulu
+Google Chrome'u, diğer platformlarda Playwright Chromium'u kullanır. Farklı bir
 Chromium yürütülebilir dosyası için `BROWSER_PATH` ortam değişkenini ayarlayın.
 Test yeni bir `ada-su-mobile.png` görüntüsü üretirse görsel farkı da inceleyin.
 

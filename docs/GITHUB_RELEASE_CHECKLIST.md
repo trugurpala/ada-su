@@ -7,7 +7,8 @@ Use this before making Ada Su public on GitHub.
 - Set the repository description: "Local-first water reminder and friendly challenge web app."
 - Add Topics: `water-reminder`, `hydration`, `local-first`, `mobile-web`, `turkish`.
 - Add the mobile screenshot to the repository preview or README when a stable image is chosen.
-- Confirm the default branch is `master` or rename it before the first public announcement.
+- Confirm the default branch is `main`.
+- Confirm GitHub Pages serves the app from `https://trugurpala.github.io/ada-su/`.
 
 ## Community Profile
 
@@ -24,6 +25,6 @@ Use this before making Ada Su public on GitHub.
 ## First Publish
 
 - Run `npm.cmd test`.
-- Run `npm run smoke` with the local server already open at `http://127.0.0.1:4173`.
+- Run `npm run smoke`; the test starts and stops its own local server.
 - Turn on Branch protection after the first push: require the Test workflow before merging.
 - Create a short release note that frames the project as a small community gift, not a medical or health guarantee.
