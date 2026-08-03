@@ -11,6 +11,9 @@
     "turkish"
   ],
   "type": "module",
+  "devDependencies": {
+    "playwright": "1.62.1"
+  },
   "scripts": {
     "test": "node --test",
     "smoke": "node tests/browser-smoke.cjs"
