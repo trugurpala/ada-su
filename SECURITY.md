@@ -1,32 +1,38 @@
-# Security Policy
+# Güvenlik Politikası
 
-## Supported versions
+## Desteklenen sürüm
 
-This is a small static web app. The latest commit on the default branch is the only supported version.
+Ada Su küçük, statik bir web uygulamasıdır. Yalnızca varsayılan daldaki güncel
+sürüm güvenlik düzeltmeleri için desteklenir.
 
-## Reporting a vulnerability
+## Güvenlik açığını özel olarak bildirme
 
-Please do not open a public issue for a security problem.
+Bir güvenlik sorununu herkese açık issue, discussion veya pull request olarak
+paylaşmayın. GitHub'daki
+[özel güvenlik bildirimi](https://github.com/trugurpala/ada-su/security/advisories/new)
+ile taslak Security Advisory oluşturun.
 
-If the GitHub repository has private vulnerability reporting enabled, use that. Otherwise, contact the maintainer through the private contact method listed on the repository profile.
+Şunları ekleyin:
 
-Helpful details:
+- Etkilenen dosya veya davranış
+- Güvenli ve olabildiğince küçük yeniden üretme adımları
+- Olası etki
+- Kullandığınız tarayıcı ve cihaz
 
-- What can go wrong
-- How to reproduce it
-- Which browser and device you used
-- Whether the issue exposes private data or only affects local behavior
+Gerçek kimlik bilgisi, özel veri veya başka kişilere ait bilgi eklemeyin.
+Bildirim alındıktan sonra kapsam doğrulanır ve uygun düzeltme yolu özel kanal
+üzerinden paylaşılır.
 
-## Scope
+## Kapsam
 
-In scope:
+Kapsama giren örnekler:
 
-- Bugs that expose local app data unexpectedly
-- Unsafe handling of shared cards or browser APIs
-- Vulnerabilities in project files or GitHub workflow configuration
+- Yerel uygulama verisini beklenmedik biçimde açığa çıkaran hata
+- Paylaşım kartı veya tarayıcı API'lerinin güvensiz kullanımı
+- Proje dosyası ya da GitHub Actions yapılandırması açığı
 
-Out of scope:
+Kapsam dışında kalanlar:
 
-- Missing backend security, because this project has no backend
-- Missing account security, because this project has no accounts
-- Reminder delivery while the app is closed, because this version only runs while the page is open
+- Uygulamada bulunmayan arka uç veya hesap sistemlerine yönelik bildirimler
+- Uygulama kapalıyken hatırlatmanın çalışmaması
+- Sağlık sonucu, kesintisiz bildirim veya veri yedekleme beklentileri

@@ -5,16 +5,19 @@ import { existsSync, readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("topluluk sağlık dosyaları bulunur", () => {
-  for (const path of ["LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md"]) {
+  for (const path of ["LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "SUPPORT.md"]) {
     assert.equal(existsSync(new URL(`../${path}`, import.meta.url)), true, `${path} eksik`);
   }
 });
 
-test("README GitHub topluluğu için hediye tonunu sade anlatır", () => {
+test("README son kullanıcıya amacı, veri sınırını ve geliştirme kökenini açıklar", () => {
   const readme = read("README.md");
 
-  assert.match(readme, /topluluğa küçük bir hediye/u);
+  assert.match(readme, /mobil öncelikli ve yerel çalışan/u);
+  assert.match(readme, /localStorage/u);
   assert.match(readme, /Proje ilkeleri/u);
+  assert.match(readme, /\[Divan\]\(https:\/\/github\.com\/trugurpala\/divan\)/u);
+  assert.match(readme, /Bir yapay\s+zekâ modeli veya ayrı bir bulut hizmeti değildir/u);
   assert.doesNotMatch(readme, /Divan karar günlüğü|ADOPT|ADAPT|REFERENCE|REJECT/u);
   assert.match(readme, /MIT/u);
   assert.match(readme, /Katkı/u);
@@ -22,22 +25,26 @@ test("README GitHub topluluğu için hediye tonunu sade anlatır", () => {
 
 test("GitHub şablonları ve test workflow'u bulunur", () => {
   for (const path of [
-    ".github/ISSUE_TEMPLATE/bug_report.md",
-    ".github/ISSUE_TEMPLATE/feature_request.md",
-    ".github/pull_request_template.md",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
+    ".github/ISSUE_TEMPLATE/question.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/workflows/test.yml",
   ]) {
     assert.equal(existsSync(new URL(`../${path}`, import.meta.url)), true, `${path} eksik`);
   }
 
-  const bug = read(".github/ISSUE_TEMPLATE/bug_report.md");
-  const feature = read(".github/ISSUE_TEMPLATE/feature_request.md");
+  const bug = read(".github/ISSUE_TEMPLATE/bug_report.yml");
+  const feature = read(".github/ISSUE_TEMPLATE/feature_request.yml");
   const workflow = read(".github/workflows/test.yml");
 
   assert.match(bug, /^name:/m);
-  assert.match(bug, /^about:/m);
+  assert.match(bug, /^description:/m);
+  assert.match(bug, /^body:/m);
   assert.match(feature, /^name:/m);
-  assert.match(feature, /^about:/m);
+  assert.match(feature, /^description:/m);
+  assert.match(feature, /^body:/m);
   assert.match(workflow, /npm test/u);
 });
 

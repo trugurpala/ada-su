@@ -1,0 +1,35 @@
+name: Kullanım sorusu
+description: Ada Su'yu çalıştırma veya kullanma konusunda yardım isteyin
+title: "[Soru]: "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Önce README içindeki hızlı başlangıç ve bilinen sınırlar bölümlerini kontrol edin. Güvenlik açığı veya özel veri için bu formu kullanmayın.
+  - type: textarea
+    id: question
+    attributes:
+      label: Sorunuz
+      description: Neyi yapmak istediğinizi ve nerede takıldığınızı açıkça anlatın.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Cihaz ve tarayıcı
+      placeholder: Windows 11, Chrome 140
+  - type: textarea
+    id: tried
+    attributes:
+      label: Şimdiye kadar ne denediniz?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Göndermeden önce
+      options:
+        - label: README ve mevcut issue kayıtlarını kontrol ettim.
+          required: true
+        - label: Bu soru güvenlik açığı, özel veri veya gerçek kimlik bilgisi içermiyor.
+          required: true

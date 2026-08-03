@@ -1,36 +1,65 @@
-# Contributing
+# Katkı Rehberi
 
-Ada Su is intentionally small. Contributions are welcome when they keep the app friendly, local-first, and easy to understand.
+Ada Su bilinçli olarak küçük tutulur. Uygulamayı sıcak, yerel çalışan ve kolay
+anlaşılır tutan hata düzeltmeleri, erişilebilirlik iyileştirmeleri, testler ve
+belge katkıları kabul edilir.
 
-## Local setup
+Katılımınız [Davranış Kuralları'na](CODE_OF_CONDUCT.md) tabidir. Kullanım
+soruları için önce [SUPPORT.md](SUPPORT.md), hassas güvenlik sorunları için
+[SECURITY.md](SECURITY.md) dosyasını okuyun.
 
-Run the app:
+## Yerel kurulum
 
-```powershell
+Node.js 20 veya daha yeni bir sürüm gerekir.
+
+```bash
+git clone https://github.com/trugurpala/ada-su.git
+cd ada-su
+npm ci
 python -m http.server 4173
 ```
 
-Run tests:
+Ardından `http://localhost:4173` adresini açın.
 
-```powershell
-npm.cmd test
+## Kontroller
+
+Her değişiklik için birim testlerini çalıştırın:
+
+```bash
+npm test
 ```
 
-## Good first contributions
+Kullanıcı arayüzünü, PWA davranışını veya tarayıcı durumunu değiştirdiyseniz
+duman testini de çalıştırın:
 
-- Improve Turkish copy without changing the app's warm tone.
-- Add small accessibility or responsive-layout fixes.
-- Add focused tests for existing behavior.
-- Improve documentation for iPhone or local-network usage.
+```bash
+npm run smoke
+```
 
-## Before opening a pull request
+Duman testi Windows'ta varsayılan Google Chrome yolunu kullanır. Farklı bir
+Chromium yürütülebilir dosyası için `BROWSER_PATH` ortam değişkenini ayarlayın.
+Test yeni bir `ada-su-mobile.png` görüntüsü üretirse görsel farkı da inceleyin.
 
-- Keep changes scoped to one idea.
-- Avoid new dependencies unless the benefit is clear and small.
-- Do not add telemetry, accounts, backend services, ads, or secrets.
-- Run `npm.cmd test`.
-- Explain the user-facing change in the pull request.
+## İyi başlangıç katkıları
 
-## Project voice
+- Türkçe metni sıcak tonu koruyarak daha açık hale getirmek
+- Küçük erişilebilirlik veya duyarlı yerleşim düzeltmeleri yapmak
+- Mevcut davranışa odaklı test eklemek
+- iPhone, PWA veya yerel ağ kullanım belgelerini geliştirmek
 
-The app should feel modern, kind, and useful. It can be playful, but it should not shame people for forgetting water.
+## Pull request öncesi
+
+- Değişikliği tek bir fikirle sınırlı ve okunur tutun.
+- Yeni bağımlılık eklemeden önce küçük projeye sağladığı faydayı açıklayın.
+- Telemetri, hesap, arka uç hizmeti, reklam veya gerçek gizli bilgi eklemeyin.
+- `npm test` çalıştırın; arayüz değiştiyse `npm run smoke` sonucunu da yazın.
+- Kullanıcı açısından neyin değiştiğini ve sınırların aynı kalıp kalmadığını
+  pull request açıklamasında belirtin.
+
+## Projenin dili
+
+Ada Su modern, nazik ve yararlı hissettirmelidir. Eğlenceli olabilir; ancak su
+içmeyi unutan kişiyi utandıran veya sağlık vaadi veren ifadeler kullanmamalıdır.
+
+Projenin geliştirme akışı [Divan](https://github.com/trugurpala/divan) ile
+planlanıp doğrulanmıştır. Katkı vermek için Divan kullanmanız gerekmez.
