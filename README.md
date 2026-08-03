@@ -9,7 +9,7 @@ takip veya sunucuya veri gönderimi yoktur.
 
 [Hızlı başlangıç](#deneyin) · [Özellikler](#özellikler) ·
 [Sınırlar](#bilinen-sınırlar) · [Destek](SUPPORT.md) ·
-[Katkı](CONTRIBUTING.md)
+[Katkı](CONTRIBUTING.md) · [Sürüm notları](CHANGELOG.md)
 
 **[Ada Su'yu çevrim içi açın](https://trugurpala.github.io/ada-su/)**
 
